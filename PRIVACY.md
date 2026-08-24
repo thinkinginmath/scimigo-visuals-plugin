@@ -13,31 +13,37 @@ private beta; it will be revised before any public release.
 - **Usage events**: per-request records of the action (create, revise,
   export), its status, timing, and your owner identifier — used for quotas
   and abuse detection. Usage events do **not** contain artifact content.
+- **Identity**: you sign in with your SciMigo account (Google or GitHub via
+  scimigo.com). The service stores only the resulting stable user identifier
+  as the artifact owner — no provider tokens, and no password.
 - **OAuth records**: registered client metadata and SHA-256 digests of
-  authorization codes and refresh tokens. Access codes and tokens are never
-  stored in recoverable form.
+  authorization codes and refresh tokens. Tokens are never stored in
+  recoverable form.
 
 ## What is logged
 
 Service logs (systemd journal) contain request paths, status codes, and
-client IPs. Request and artifact **content is not written to logs**. Login
-attempts are rate-limited and failures are counted per IP.
+client IPs. Request and artifact **content is not written to logs**. Sign-in
+completions are rate-limited and failures are counted per IP.
 
 ## Retention and deletion
 
-Beta data is retained until you ask for its removal. To delete specific
-artifacts or your entire account data (artifacts, revisions, usage events,
-OAuth grants), email **hello@scimigo.com** from the address associated with
-your beta access; deletion is confirmed within 7 days. Self-serve deletion
-is planned before public release.
+Artifacts are retained until you delete them. **Self-serve deletion**: ask
+Claude to delete an artifact (the `delete_visual` tool) and every revision,
+render, and link is removed immediately and permanently. To delete your
+entire account data (all artifacts, usage events, OAuth grants), email
+**hello@scimigo.com** from the account's sign-in address; deletion is
+confirmed within 7 days.
 
 ## Share links
 
-`show_visual` / preview URLs are unguessable bearer-style links marked
-`noindex`. Anyone holding the link can view that revision, so treat links as
-sensitive. To revoke a link during the beta, email hello@scimigo.com and the
-artifact's share token will be rotated. Automatic expiry and self-serve
-revocation are planned before public release.
+Every artifact is **private by default**: only you can view it, through links
+that carry a signed grant and expire after 24 hours; nothing is published to
+the CDN. When you choose to share, `share_visual` sets the artifact to `link`
+(anyone holding the unguessable link can view it, indefinitely, `noindex`) or
+`public` (also indexable). Move it back to `private` at any time, or pass
+`rotate_link` to revoke a link that has spread — every earlier link and CDN
+object is retired immediately.
 
 ## Third parties
 

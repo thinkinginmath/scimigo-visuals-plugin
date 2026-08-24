@@ -69,7 +69,7 @@ are reported as `TIME_CONFLICT` warnings and drawn side by side.
 ## Travel itinerary
 
 Call `create_visual` with `visual_type` set to `travel-itinerary` and the
-following object as the `spec` argument:
+following object as `data`:
 
 ```json
 {

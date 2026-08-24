@@ -42,6 +42,24 @@ the patch is merged into the stored parameters per RFC 7396, though arrays are
 replaced as a whole — then display the new revision. A figure revision redraws
 from parameters; it does not edit SVG paths directly.
 
+## Sharing and deletion
+
+A new artifact is **private**: only its owner can see it, and every link the
+tools return carries a signed grant that expires after 24 hours. Call
+`get_visual` or `show_visual` again for a fresh link. Do not describe a
+private link as shareable.
+
+- When the user asks to share, call `share_visual` with `visibility: "link"`
+  (anyone holding the unguessable link can view it, indefinitely) or
+  `"public"` (also indexable by search engines). The returned `urls` are
+  then permanent. `create_visual` also accepts `visibility` when the user
+  has asked for a shared artifact up front.
+- To take a shared artifact back, call `share_visual` with `"private"`; to
+  revoke a link that has spread, pass `rotate_link: true` — every earlier
+  link stops working at once.
+- `delete_visual` removes the artifact, every revision, and every link
+  permanently. Confirm with the user before calling it.
+
 ## Boundaries
 
 - Prefer a plan type and the `create-checked-visual` workflow when the request

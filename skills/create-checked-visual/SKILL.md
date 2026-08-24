@@ -62,6 +62,24 @@ artifact ID and a minimal RFC 7396 JSON Merge Patch. Arrays are replaced as a
 whole. Read [revision-patch.json](assets/revision-patch.json) for the patch shape,
 then call `show_visual` for the new revision.
 
+## Sharing and deletion
+
+A new artifact is **private**: only its owner can see it, and every link the
+tools return carries a signed grant that expires after 24 hours. Call
+`get_visual` or `show_visual` again for a fresh link. Do not describe a
+private link as shareable.
+
+- When the user asks to share, call `share_visual` with `visibility: "link"`
+  (anyone holding the unguessable link can view it, indefinitely) or
+  `"public"` (also indexable by search engines). The returned `urls` are
+  then permanent. `create_visual` also accepts `visibility` when the user
+  has asked for a shared artifact up front.
+- To take a shared artifact back, call `share_visual` with `"private"`; to
+  revoke a link that has spread, pass `rotate_link: true` — every earlier
+  link stops working at once.
+- `delete_visual` removes the artifact, every revision, and every link
+  permanently. Confirm with the user before calling it.
+
 ## Inspect without rendering
 
 Call `inspect_visual` when the user wants the current findings without another
