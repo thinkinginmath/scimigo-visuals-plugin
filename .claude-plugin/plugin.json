@@ -1,6 +1,6 @@
 {
   "name": "scimigo-visuals",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Create checked, revisable visual plans and exact mathematical figures as hosted SVG/PNG artifacts.",
   "author": {
     "name": "SciMigo",

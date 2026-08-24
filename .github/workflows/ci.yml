@@ -1,0 +1,62 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Validate JSON files
+        run: |
+          python3 - <<'PY'
+          import json, pathlib
+          for p in pathlib.Path(".").rglob("*.json"):
+              if ".git" in p.parts:
+                  continue
+              json.load(open(p))
+              print(f"ok {p}")
+          PY
+
+      - name: Compile skill scripts
+        run: python3 -m py_compile skills/create-checked-visual/scripts/*.py
+
+      - name: Offline sample render
+        run: |
+          python3 skills/create-checked-visual/scripts/artifact_tool.py render \
+            skills/create-checked-visual/assets/japan-sample.json --output-dir /tmp/render-out
+          test -s /tmp/render-out/artifact.svg
+          grep -q "<svg" /tmp/render-out/artifact.svg
+          echo "sample rendered"
+
+      - name: No development URLs or tokens
+        run: |
+          ! grep -rInE "localhost|127\.0\.0\.1|:8400|dev-secret|ghp_[A-Za-z0-9]|gho_[A-Za-z0-9]|sk-[A-Za-z0-9]{10}" \
+            --exclude-dir=.git --exclude-dir=.github .
+          echo "clean"
+
+      - name: Production MCP URL is pinned
+        run: |
+          python3 - <<'PY'
+          import json
+          cfg = json.load(open(".mcp.json"))["mcpServers"]["scimigo-visuals"]
+          assert cfg["url"] == "https://visuals.scimigo.com/mcp", cfg
+          assert cfg["url"].startswith("https://"), cfg
+          print("mcp url ok")
+          PY
+
+      - name: Secret scan (gitleaks)
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Claude plugin validate
+        run: |
+          npm install -g @anthropic-ai/claude-code
+          claude plugin validate .

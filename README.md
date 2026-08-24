@@ -17,10 +17,11 @@ artifact instead of regenerating it.
 claude --plugin-dir /path/to/scimigo-visuals-plugin
 ```
 
-or add this directory to your plugin configuration. On first use Claude Code
-connects to `https://visuals.scimigo.com/mcp` and opens your browser to
-authorize. Sign in with the **beta access code** you were given. That's it —
-tokens are issued per person and refresh automatically.
+or add this directory to your plugin configuration. Then authenticate the
+MCP server: run **`/mcp`** inside Claude Code, select **`scimigo-visuals`**,
+and choose **Authenticate**. Your browser opens the SciMigo sign-in page —
+enter the **beta access code** you were given. Tokens are issued per person
+and refresh automatically; you will not be asked again on later sessions.
 
 ## What you get
 

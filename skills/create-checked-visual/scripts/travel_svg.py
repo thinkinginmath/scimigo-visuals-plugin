@@ -205,7 +205,7 @@ def render_svg(spec: dict[str, Any], findings: list[dict[str, str]]) -> str:
         parts.extend([
             f'<rect x="{x}" y="88" width="{day_width}" height="48" fill="#f0eee9" stroke="#d9d5cd"/>',
             f'<text x="{x + 10}" y="108" class="small muted">{day.strftime("%a").upper()}</text>',
-            f'<text x="{x + 10}" y="128" class="label">{day.strftime("%b %-d")}</text>',
+            f'<text x="{x + 10}" y="128" class="label">{day.strftime("%b")} {day.day}</text>',
             f'<line x1="{x}" y1="136" x2="{x}" y2="494" stroke="#e4e6e9"/>',
         ])
         locations = [stay.get("location", "") for stay in spec.get("stays", []) if _stay_covers(stay, day)]
