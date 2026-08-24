@@ -1,0 +1,7 @@
+{
+  "title": "Japan · revised",
+  "free_periods": [
+    {"date": "2027-03-07", "period": "pm", "label": "Free afternoon"},
+    {"date": "2027-03-07", "period": "evening", "label": "Free evening"}
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "name": "scimigo-visuals",
+  "version": "0.2.0",
+  "description": "Create checked, revisable visual plans and exact mathematical figures as hosted SVG/PNG artifacts.",
+  "author": {
+    "name": "SciMigo",
+    "email": "hello@scimigo.com"
+  },
+  "homepage": "https://visuals.scimigo.com",
+  "keywords": ["visuals", "diagrams", "roadmap", "math", "svg", "mcp"]
+}

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "scimigo-visuals": {
+      "type": "http",
+      "url": "https://visuals.scimigo.com/mcp"
+    }
+  }
+}

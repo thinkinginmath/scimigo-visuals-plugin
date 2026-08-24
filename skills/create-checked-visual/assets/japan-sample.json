@@ -1,0 +1,37 @@
+{
+  "title": "Japan · March 5–10",
+  "start_date": "2027-03-05",
+  "end_date": "2027-03-10",
+  "timezone": "Asia/Tokyo",
+  "stays": [
+    {
+      "label": "Shinjuku Hotel",
+      "location": "Tokyo",
+      "check_in": "2027-03-05",
+      "check_out": "2027-03-08",
+      "status": "booked"
+    },
+    {
+      "label": "Kyoto Hotel",
+      "location": "Kyoto",
+      "check_in": "2027-03-08",
+      "check_out": "2027-03-11",
+      "status": "booked"
+    }
+  ],
+  "events": [
+    {"title": "Arrival", "date": "2027-03-05", "period": "pm", "location": "Tokyo", "status": "booked"},
+    {"title": "Tsukiji", "date": "2027-03-06", "period": "am", "location": "Tokyo", "status": "planned"},
+    {"title": "Sushi · 19:00", "date": "2027-03-06", "period": "evening", "location": "Tokyo", "status": "booked"},
+    {"title": "Meiji Shrine", "date": "2027-03-07", "period": "am", "location": "Tokyo", "status": "planned"},
+    {"title": "Fushimi Inari", "date": "2027-03-08", "period": "pm", "location": "Kyoto", "status": "planned"},
+    {"title": "Gion", "date": "2027-03-08", "period": "evening", "location": "Kyoto", "status": "planned"}
+  ],
+  "travel": [
+    {"label": "SFO → NRT", "date": "2027-03-05", "from": "San Francisco", "to": "Tokyo", "arrival": "15:00", "status": "booked"},
+    {"label": "Shinkansen", "date": "2027-03-08", "from": "Tokyo", "to": "Kyoto", "departure": "09:00", "arrival": "11:15", "status": "booked"}
+  ],
+  "free_periods": [
+    {"date": "2027-03-07", "period": "evening", "label": "Free"}
+  ]
+}
