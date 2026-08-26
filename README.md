@@ -15,24 +15,26 @@ cannot honestly draw is refused with the reason rather than drawn. Every
 artifact keeps a stable identity with immutable revision history, so "move
 the milestone to March" edits the same artifact instead of regenerating it.
 
-## Install (private beta)
+## Install
+
+In Claude Code:
 
 ```
 /plugin marketplace add thinkinginmath/scimigo-visuals-plugin
 /plugin install scimigo-visuals@scimigo-visuals
 ```
 
-(a private repository works for anyone whose `gh` or git credentials can read
-it), or from a local checkout:
+or from a local checkout:
 
 ```bash
 claude --plugin-dir /path/to/scimigo-visuals-plugin
-``` Then authenticate the
-MCP server: run **`/mcp`** inside Claude Code, select **`scimigo-visuals`**,
-and choose **Authenticate**. Your browser opens the SciMigo sign-in page —
-continue with **Google** or **GitHub** (the same account as the other
-SciMigo products). Tokens are issued per person and refresh automatically;
-you will not be asked again on later sessions.
+```
+
+Then authenticate the MCP server: run **`/mcp`** inside Claude Code, select
+**`scimigo-visuals`**, and choose **Authenticate**. Your browser opens the
+SciMigo sign-in page — continue with **Google** or **GitHub** (the same
+account as the other SciMigo products). Tokens are issued per person and
+refresh automatically; you will not be asked again on later sessions.
 
 ## What you get
 
@@ -51,5 +53,7 @@ Two skills route requests: `create-checked-visual` for plans and
 
 ## Support
 
-Email hello@scimigo.com. Include the artifact ID for artifact-specific
-questions.
+Email hello@scimigo.com, or open an issue in this repository for anything
+that is not account-specific. Include the artifact ID for artifact-specific
+questions. See [PRIVACY.md](PRIVACY.md) for what the hosted service stores
+and [SECURITY.md](SECURITY.md) for how to report a vulnerability.

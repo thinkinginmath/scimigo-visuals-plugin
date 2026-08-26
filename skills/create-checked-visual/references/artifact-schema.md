@@ -16,8 +16,8 @@ Call `create_visual` with:
     "tracks": [{"id": "product", "label": "Product"}],
     "items": [
       {
-        "id": "beta",
-        "title": "Private beta",
+        "id": "pilot",
+        "title": "Customer pilot",
         "track": "product",
         "start_date": "2026-10-01",
         "end_date": "2026-11-15",
