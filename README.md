@@ -1,23 +1,33 @@
 # SciMigo Visuals — Claude Code plugin
 
 Create **checked, revisable visual plans** (roadmaps, itineraries, weekly
-calendars, org charts) and **exact mathematical figures** (unit circles,
-function graphs, constructions, matrix transformations, graphs, data
-structures) as persisted SVG/PNG artifacts, from conversation.
+calendars, org charts) and **exact mathematical and computer-science figures**
+(unit circles, function graphs, constructions, matrix transformations, graph
+algorithms traced step by step, flow networks, planar embeddings, search
+trees, heaps, disjoint sets, algorithm storyboards and animated SVG traces)
+as persisted SVG/PNG artifacts, from conversation.
 
 Every visual is validated before it is presented — plans for semantic
-conflicts such as dependency cycles or uncovered nights, figures for having
-actually drawn their data — and every artifact keeps a stable identity with
-immutable revision history, so "move the milestone to March" edits the same
-artifact instead of regenerating it.
+conflicts such as dependency cycles or uncovered nights, figures against the
+checks their template publishes (a max-flow/min-cut certificate, a search
+tree's balance, a planar embedding's crossings) — and a figure the template
+cannot honestly draw is refused with the reason rather than drawn. Every
+artifact keeps a stable identity with immutable revision history, so "move
+the milestone to March" edits the same artifact instead of regenerating it.
 
 ## Install (private beta)
 
-```bash
-claude --plugin-dir /path/to/scimigo-visuals-plugin
+```
+/plugin marketplace add thinkinginmath/scimigo-visuals-plugin
+/plugin install scimigo-visuals@scimigo-visuals
 ```
 
-or add this directory to your plugin configuration. Then authenticate the
+(a private repository works for anyone whose `gh` or git credentials can read
+it), or from a local checkout:
+
+```bash
+claude --plugin-dir /path/to/scimigo-visuals-plugin
+``` Then authenticate the
 MCP server: run **`/mcp`** inside Claude Code, select **`scimigo-visuals`**,
 and choose **Authenticate**. Your browser opens the SciMigo sign-in page —
 continue with **Google** or **GitHub** (the same account as the other
