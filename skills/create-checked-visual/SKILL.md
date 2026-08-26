@@ -47,12 +47,14 @@ user's concern and should not appear in what you tell them.
 
 A **plan** is checked for semantic conflicts — dependency cycles, uncovered
 nights, reporting cycles, people reporting to a vacant seat — and carries
-revision history. A **figure** is drawn from parameters and checked for having
-actually drawn something; revising one merge-patches its parameters and
-redraws. Figure requests are owned by the `create-math-visual` skill — follow
-it for template discovery, exact parameter construction, and recovery from
-`BLANK_FIGURE` or `RENDERER_UNAVAILABLE` — rather than the plan-oriented steps
-here.
+revision history. A **figure** is drawn from parameters and checked against
+the claims its template publishes in `get_visual_type(...).checks` (a
+max-flow/min-cut certificate, a search tree's balance, a planar embedding's
+crossings) and for having actually drawn something; revising one merge-patches
+its parameters and redraws. Figure requests are owned by the
+`create-math-visual` skill — follow it for template discovery, exact parameter
+construction, and recovery from `FIGURE_REFUSED`, `BLANK_FIGURE`, or
+`RENDERER_UNAVAILABLE` — rather than the plan-oriented steps here.
 
 ## Revise a visual
 
@@ -110,6 +112,9 @@ are current unless another trusted source establishes those facts.
   `OBJECT_TOO_LARGE`, or `PAYLOAD_TOO_DEEP`, the plan exceeds a service limit.
   Shorten labels and descriptions or split the plan into several artifacts.
   Retrying the same payload will not succeed.
+- For `FIGURE_REFUSED`, a figure template checked the request and found it
+  false as stated; the finding names the check and the witness. Follow the
+  `create-math-visual` skill: correct the claim or the input, not the shape.
 - For `RENDERER_UNAVAILABLE` (HTTP 503), the service refused to store a degraded
   render. Nothing was written and no quota was consumed. Retry once after a short
   wait; if it persists, report the outage rather than editing the plan.

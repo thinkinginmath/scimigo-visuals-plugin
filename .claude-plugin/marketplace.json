@@ -1,0 +1,20 @@
+{
+  "name": "scimigo-visuals",
+  "owner": {
+    "name": "SciMigo",
+    "email": "hello@scimigo.com"
+  },
+  "metadata": {
+    "description": "SciMigo Visuals: checked plans and exact math/CS figures over MCP.",
+    "version": "0.3.0"
+  },
+  "plugins": [
+    {
+      "name": "scimigo-visuals",
+      "source": "./",
+      "description": "Create checked, revisable visual plans and exact mathematical and computer-science figures — graph algorithms, flow networks, search trees, geometry — as hosted SVG/PNG artifacts.",
+      "version": "0.3.0",
+      "category": "productivity"
+    }
+  ]
+}

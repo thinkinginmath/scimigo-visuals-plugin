@@ -1,7 +1,7 @@
 {
   "name": "scimigo-visuals",
   "version": "0.3.0",
-  "description": "Create checked, revisable visual plans and exact mathematical figures as hosted SVG/PNG artifacts.",
+  "description": "Create checked, revisable visual plans and exact mathematical and computer-science figures — graph algorithms, flow networks, search trees, geometry — as hosted SVG/PNG artifacts.",
   "author": {
     "name": "SciMigo",
     "email": "hello@scimigo.com"
@@ -12,7 +12,11 @@
     "diagrams",
     "roadmap",
     "math",
+    "graph-theory",
+    "algorithms",
     "svg",
     "mcp"
-  ]
+  ],
+  "license": "MIT",
+  "repository": "https://github.com/thinkinginmath/scimigo-visuals-plugin"
 }
