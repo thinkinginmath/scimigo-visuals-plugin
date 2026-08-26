@@ -1,8 +1,9 @@
 # Privacy
 
 This document describes what the SciMigo Visuals hosted service stores when
-you use this plugin, for how long, and how to remove it. It applies to the
-private beta; it will be revised before any public release.
+you use this plugin, for how long, and how to remove it. Effective
+2026-08-26; changes are made in this repository's history, so the version
+that applied on any date can be read from `git log`.
 
 ## What is stored
 

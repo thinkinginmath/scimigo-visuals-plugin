@@ -12,8 +12,9 @@ acknowledge within 72 hours.
   an OAuth 2.1 authorization-code flow with PKCE against
   `https://visuals.scimigo.com`, and tokens are held by Claude Code's own
   credential storage.
-- Beta access codes are personal. Do not share them or commit them anywhere;
-  a leaked code can be rotated on request.
+- Sign-in is federated to your existing Google or GitHub account through
+  scimigo.com; this plugin never sees a password, and the service stores no
+  provider tokens. Revoke access from Claude Code's `/mcp` menu at any time.
 - The bundled skill scripts are standard-library-only local renderers and make
   no network calls.
 
