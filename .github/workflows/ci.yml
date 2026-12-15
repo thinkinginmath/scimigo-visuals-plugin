@@ -39,7 +39,11 @@ jobs:
             skills/create-checked-visual/assets/japan-sample.json --output-dir /tmp/render-out
           test -s /tmp/render-out/artifact.svg
           grep -q "<svg" /tmp/render-out/artifact.svg
-          echo "sample rendered"
+          python3 skills/create-checked-visual/scripts/artifact_tool.py render \
+            skills/create-checked-visual/assets/flight-sample.json --output-dir /tmp/render-flight
+          test -s /tmp/render-flight/artifact.svg
+          grep -q "This is not a boarding pass." /tmp/render-flight/artifact.svg
+          echo "samples rendered"
 
       - name: No development URLs or tokens
         run: |
