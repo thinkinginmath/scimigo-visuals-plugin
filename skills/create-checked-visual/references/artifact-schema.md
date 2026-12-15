@@ -124,3 +124,47 @@ following object as `data`:
 
 The tool rejects trips longer than 21 days because the current fixed calendar
 layout becomes unreadable.
+
+
+## Flight ticket
+
+Call `create_visual` with `visual_type` set to `flight-ticket` and this `spec`:
+
+```json
+{
+  "title": "Flight itinerary",
+  "passenger_name": "Alex Morgan",
+  "confirmation_number": "AB12CD",
+  "departure": {
+    "airport": "SFO",
+    "terminal": "Terminal 3",
+    "city": "San Francisco, CA, US",
+    "date": "2027-04-08",
+    "time": "09:15"
+  },
+  "arrival": {
+    "airport": "ORD",
+    "terminal": "Terminal 1",
+    "city": "Chicago, IL, US",
+    "date": "2027-04-08",
+    "time": "15:30"
+  },
+  "flight": {
+    "number": "UA 2045",
+    "duration": "4h 15m",
+    "aircraft": "Boeing 737 MAX 9",
+    "fare_class": "United Economy (S)",
+    "meal": "Start pre-order",
+    "seat": "14A"
+  }
+}
+```
+
+- `confirmation_number` and both airport `terminal` values are required.
+- `passenger_name` is optional; omit it when the user did not provide one.
+- `date` is ISO `YYYY-MM-DD`; `time` is 24-hour `HH:MM`. The card displays the
+  time as a 12-hour airport-local time.
+- The card always includes "This is not a boarding pass." It is not an official
+  travel document.
+- Values longer than the published display limits are rejected with
+  `STRING_TOO_LONG`; shorten the label or supply the actual field only.

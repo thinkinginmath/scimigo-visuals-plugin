@@ -1,11 +1,12 @@
 ---
 name: create-checked-visual
 description: >-
-  Turn a roadmap, release plan, project timeline, recurring weekly calendar, or multi-day travel plan into a
+  Turn a roadmap, release plan, project timeline, recurring weekly calendar, multi-day travel plan, or single-flight ticket into a
   deterministic, checked SVG backed by a persisted, revisable artifact. Use for
   plans with dates, tracks, milestones, dependencies, stays, transportation,
-  reservations, recurring classes or appointments, free periods, or conflicts, and for organisation charts with
-  reporting lines, vacant seats, dotted-line reporting, or assistants. Also use when revising or inspecting
+  reservations, flights, recurring classes or appointments, free periods, or
+  conflicts, and for organisation charts with reporting lines, vacant seats,
+  dotted-line reporting, or assistants. Also use when revising or inspecting
   an artifact previously created by this skill. Do not use for statistical charts.
 ---
 
@@ -21,8 +22,8 @@ persisted JSON artifact as the source of truth and SVG as its projection.
    payload is rejected by the same checks, and a parameter of the wrong type is
    read as absent rather than flagged.
 2. Extract only facts supported by the user's input. Mark uncertain items as
-   `tentative`; do not invent bookings, dates, dependencies, times, locations or
-   reporting lines.
+   `tentative`; do not invent bookings, confirmation numbers, terminals,
+   passenger names, dates, dependencies, times, locations or reporting lines.
 3. Call `create_visual` with the chosen `visual_type` and its `spec`.
 4. Read `validation.findings`. Correct error findings before presenting the
    result; report warnings that materially affect the plan.
@@ -41,6 +42,7 @@ user's concern and should not appear in what you tell them.
 | --- | --- | --- |
 | a release or project plan | `roadmap` | plan |
 | a multi-day trip | `travel-itinerary` | plan |
+| a single flight ticket | `flight-ticket` | plan |
 | a recurring class, work, or appointment schedule | `weekly-calendar` | plan |
 | reporting structure | `org-chart` | plan |
 | a maths or technical figure | the figure id from `list_visual_types` — via the `create-math-visual` skill | figure |
@@ -55,6 +57,10 @@ its parameters and redraws. Figure requests are owned by the
 `create-math-visual` skill — follow it for template discovery, exact parameter
 construction, and recovery from `FIGURE_REFUSED`, `BLANK_FIGURE`, or
 `RENDERER_UNAVAILABLE` — rather than the plan-oriented steps here.
+
+A `flight-ticket` is a single-flight card, not a multi-day trip. Its
+confirmation number and both airport terminals are required; a passenger name
+is optional. The card carries the note "This is not a boarding pass."
 
 ## Revise a visual
 
@@ -88,8 +94,9 @@ Call `inspect_visual` when the user wants the current findings without another
 revision.
 
 The checker establishes local consistency only. Do not claim that a route is
-geographically feasible, that a reservation exists, or that external schedules
-are current unless another trusted source establishes those facts.
+geographically feasible, that a reservation exists, that external schedules
+are current, or that a card is an official boarding pass unless another
+trusted source establishes those facts.
 
 ## Failure handling
 
@@ -108,6 +115,9 @@ are current unless another trusted source establishes those facts.
   correct the event time. The service will not store a calendar that hides an event.
 - For `UNCOVERED_NIGHT`, distinguish an intentional overnight journey from a
   missing hotel.
+- For a `flight-ticket` `MISSING_FIELD` for `confirmation_number` or a terminal,
+  ask the user for the missing fact; do not fill it in. `passenger_name` is
+  optional, so omit it when it was not provided.
 - For `PAYLOAD_TOO_LARGE`, `STRING_TOO_LONG`, `COLLECTION_TOO_LARGE`,
   `OBJECT_TOO_LARGE`, or `PAYLOAD_TOO_DEEP`, the plan exceeds a service limit.
   Shorten labels and descriptions or split the plan into several artifacts.
@@ -122,12 +132,14 @@ are current unless another trusted source establishes those facts.
 
 ## Local fallback
 
-When the hosted MCP server is unavailable, the included standard-library travel
-renderer remains usable locally:
+When the hosted MCP server is unavailable, the included standard-library
+renderers for travel itineraries and single-flight tickets remain usable
+locally:
 
 ```bash
 python3 scripts/artifact_tool.py render input.json --output-dir output
 ```
 
-The local fallback supports travel itineraries only and does not persist hosted
-identity or revision history.
+A raw spec is routed by its shape; an artifact envelope keeps its
+`artifact_type`. The local fallback does not persist hosted identity or revision
+history.

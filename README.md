@@ -1,7 +1,8 @@
 # SciMigo Visuals — Claude Code plugin
 
-Create **checked, revisable visual plans** (roadmaps, itineraries, weekly
-calendars, org charts) and **exact mathematical and computer-science figures**
+Create **checked, revisable visual plans** (roadmaps, travel itineraries,
+flight tickets, weekly calendars, org charts) and **exact mathematical and
+computer-science figures**
 (unit circles, function graphs, constructions, matrix transformations, graph
 algorithms traced step by step, flow networks, planar embeddings, search
 trees, heaps, disjoint sets, algorithm storyboards and animated SVG traces)
@@ -14,6 +15,8 @@ tree's balance, a planar embedding's crossings) — and a figure the template
 cannot honestly draw is refused with the reason rather than drawn. Every
 artifact keeps a stable identity with immutable revision history, so "move
 the milestone to March" edits the same artifact instead of regenerating it.
+A flight ticket shows its confirmation number, both airport terminals, and an
+optional passenger name, with the note "This is not a boarding pass."
 
 ## Install
 

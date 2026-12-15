@@ -15,7 +15,8 @@
     "graph-theory",
     "algorithms",
     "svg",
-    "mcp"
+    "mcp",
+    "flight"
   ],
   "license": "MIT",
   "repository": "https://github.com/thinkinginmath/scimigo-visuals-plugin"
