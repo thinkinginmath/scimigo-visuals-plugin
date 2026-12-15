@@ -161,7 +161,8 @@ Call `create_visual` with `visual_type` set to `flight-ticket` and this `spec`:
 ```
 
 - `confirmation_number` and both airport `terminal` values are required.
-- `passenger_name` is optional; omit it when the user did not provide one.
+- `passenger_name` is optional; omit it when the user did not provide one. A
+  long name wraps onto a second line instead of being clipped.
 - `date` is ISO `YYYY-MM-DD`; `time` is 24-hour `HH:MM`. The card displays the
   time as a 12-hour airport-local time.
 - The card always includes "This is not a boarding pass." It is not an official

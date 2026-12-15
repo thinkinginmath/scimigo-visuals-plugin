@@ -12,12 +12,18 @@ from __future__ import annotations
 
 import html
 import re
+import unicodedata
 from datetime import date
 from typing import Any
 
 
 WIDTH = 1600
 HEIGHT = 1000
+
+PASSENGER_FONT_SIZE = 20
+PASSENGER_WIDTH = 332
+PASSENGER_LINE_HEIGHT = 27
+WIDTH_SAFETY = 1.08
 
 # Field limits keep a single-line ticket legible instead of letting a long
 # label run into the next column. They are also published as maxLength in the
@@ -211,6 +217,95 @@ def _esc(value: Any) -> str:
     return html.escape(str(value), quote=True)
 
 
+def _glyph_em(ch: str) -> float:
+    """A conservative advance-width estimate for the sans-serif stack.
+
+    The rasterising host may substitute a different face, so the estimate is
+    deliberately wider than Arial/Helvetica metrics rather than tying the
+    layout to one installed font.
+    """
+    if ch == " ":
+        return 0.30
+    if ch in "-–—":
+        return 0.40
+    if ch in "'’":
+        return 0.25
+    if ch in ".,":
+        return 0.33
+    if ch.isdigit():
+        return 0.62
+    if ch.isupper():
+        if ch in "MW":
+            return 0.98
+        if ch in "IJ":
+            return 0.42
+        return 0.74
+    if ch.islower():
+        if ch in "mw":
+            return 0.94
+        if ch in "ilj":
+            return 0.31
+        return 0.56
+    if unicodedata.east_asian_width(ch) in ("W", "F"):
+        return 1.0
+    return 0.68
+
+
+def _estimated_width(text: str, font_size: int) -> float:
+    return sum(_glyph_em(ch) for ch in text) * font_size * WIDTH_SAFETY
+
+
+def _passenger_layout(name: str) -> tuple[list[str], int]:
+    """Fit a passenger name without clipping it against the stub's edge.
+
+    Up to 30 characters are accepted. A name that cannot safely fit on one
+    line is split into two, preferably at a space or hyphen, and a two-line
+    layout is still capped so a wide fallback font cannot run off the card.
+    """
+    if _estimated_width(name, PASSENGER_FONT_SIZE) <= PASSENGER_WIDTH:
+        return [name], PASSENGER_FONT_SIZE
+
+    candidates: list[tuple[bool, float, int, str, str]] = []
+    for index in range(1, len(name)):
+        if unicodedata.combining(name[index]):
+            continue
+        first = name[:index].rstrip()
+        second = name[index:].lstrip()
+        if not first or not second:
+            continue
+        if name[index] in "-–—":
+            # Keep a hyphen at the end of the preceding line rather than
+            # starting a line with it.
+            continue
+        at_boundary = (
+            name[index - 1].isspace()
+            or name[index].isspace()
+            or name[index - 1] in "-–—"
+        )
+        widest = max(
+            _estimated_width(first, PASSENGER_FONT_SIZE),
+            _estimated_width(second, PASSENGER_FONT_SIZE),
+        )
+        candidates.append((not at_boundary, widest, abs(len(first) - len(second)), first, second))
+
+    if not candidates:
+        return [name], PASSENGER_FONT_SIZE
+
+    candidates.sort(key=lambda item: (item[0], item[1], item[2]))
+    for _, widest, _, first, second in candidates:
+        if widest <= PASSENGER_WIDTH:
+            return [first, second], PASSENGER_FONT_SIZE
+
+    # A two-line name fits at normal size for every accepted length and glyph
+    # class; this fallback keeps the render safe if that assumption changes.
+    widest, first, second = min(
+        ((item[1], item[3], item[4]) for item in candidates),
+        key=lambda item: item[0],
+    )
+    size = int(PASSENGER_FONT_SIZE * PASSENGER_WIDTH / widest)
+    return [first, second], max(12, min(PASSENGER_FONT_SIZE, size))
+
+
 def _long_date(value: date) -> str:
     return f"{value.strftime('%a').upper()}, {value.strftime('%b').upper()} {value.day}, {value.year}"
 
@@ -272,6 +367,9 @@ def render_svg(spec: dict[str, Any], findings: list[dict[str, str]] | None = Non
     title = spec["title"].strip().upper()
     confirmation = spec["confirmation_number"].strip()
     passenger = (spec.get("passenger_name") or "").strip()
+    passenger_lines, passenger_size = (
+        _passenger_layout(passenger) if passenger else ([], PASSENGER_FONT_SIZE)
+    )
 
     parts: list[str] = [
         (
@@ -419,7 +517,7 @@ def render_svg(spec: dict[str, Any], findings: list[dict[str, str]] | None = Non
 
     # Optional passenger block in the stub. When present, the following stub
     # fields move down together, so the note stays clear of the last value.
-    shift = 79 if passenger else 0
+    shift = 79 + max(0, len(passenger_lines) - 1) * PASSENGER_LINE_HEIGHT if passenger else 0
     parts.extend([
         # Footnote inside the white ticket.
         '<text x="116" y="850" class="foot">Times are shown in local time at each airport.</text>',
@@ -432,11 +530,13 @@ def render_svg(spec: dict[str, Any], findings: list[dict[str, str]] | None = Non
     ])
 
     if passenger:
-        parts.extend([
-            '<text x="1158" y="376" class="stub-label">PASSENGER</text>',
-            '<text x="1158" y="412" class="stub-value" font-size="20">'
-            f'{_esc(passenger)}</text>',
-        ])
+        parts.append('<text x="1158" y="376" class="stub-label">PASSENGER</text>')
+        for line_index, line in enumerate(passenger_lines):
+            parts.append(
+                f'<text x="1158" y="{412 + line_index * PASSENGER_LINE_HEIGHT}" '
+                f'class="stub-value" font-size="{passenger_size}" data-field="passenger">'
+                f'{_esc(line)}</text>'
+            )
 
     parts.extend([
         f'<text x="1158" y="{379 + shift}" class="stub-label">FLIGHT</text>',
